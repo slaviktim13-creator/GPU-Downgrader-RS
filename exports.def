@@ -1,0 +1,32 @@
+; Module-definition file for proxy dxgi.dll (Windows x64, Windows 10/11 parity).
+;
+; All 20 standard exports of C:\Windows\System32\dxgi.dll are exported by name
+; (avoiding brittle hardcoded ordinals, since ordinals shifted between Win10 and
+; Win11 when DXGIDisableVBlankVirtualization was added).
+;
+; - 16 passthrough exports are bound to Proxy_<Name> x86_64 tail-jump trampolines
+;   generated from this file by build.rs and resolved via LoadLibraryW + GetProcAddress.
+; - 4 intercepted exports are implemented directly in src/lib.rs.
+
+LIBRARY dxgi
+EXPORTS
+    ApplyCompatResolutionQuirking=Proxy_ApplyCompatResolutionQuirking
+    CompatString=Proxy_CompatString
+    CompatValue=Proxy_CompatValue
+    CreateDXGIFactory
+    CreateDXGIFactory1
+    CreateDXGIFactory2
+    DXGID3D10CreateDevice=Proxy_DXGID3D10CreateDevice
+    DXGID3D10CreateLayeredDevice=Proxy_DXGID3D10CreateLayeredDevice
+    DXGID3D10GetLayeredDeviceSize=Proxy_DXGID3D10GetLayeredDeviceSize
+    DXGID3D10RegisterLayers=Proxy_DXGID3D10RegisterLayers
+    DXGIDeclareAdapterRemovalSupport=Proxy_DXGIDeclareAdapterRemovalSupport
+    DXGIDisableVBlankVirtualization=Proxy_DXGIDisableVBlankVirtualization
+    DXGIDumpJournal=Proxy_DXGIDumpJournal
+    DXGIGetDebugInterface1
+    DXGIReportAdapterConfiguration=Proxy_DXGIReportAdapterConfiguration
+    PIXBeginCapture=Proxy_PIXBeginCapture
+    PIXEndCapture=Proxy_PIXEndCapture
+    PIXGetCaptureState=Proxy_PIXGetCaptureState
+    SetAppCompatStringPointer=Proxy_SetAppCompatStringPointer
+    UpdateHMDEmulationStatus=Proxy_UpdateHMDEmulationStatus

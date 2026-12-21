@@ -1,0 +1,47 @@
+# Place this file in the same directory as dxgi.dll (the game executable folder).
+# If this file is missing or cannot be parsed, the library safely falls back to `gtx960_4gb`.
+#
+# Built-in profiles:
+#   - "gtx960_4gb"          (GM206, Maxwell 2.0, 4096 MiB VRAM, Tier 2 binding)
+#   - "gtx970_35_05"        (GM204, Maxwell 2.0, 3584 MiB fast + 512 MiB slow pool)
+#   - "gtx1050ti_4gb"       (GP107, Pascal, 4096 MiB VRAM, Tier 3 binding)
+#   - "gtx1060_mobile_6gb"  (GP106M, Pascal, 6144 MiB VRAM, Tier 3 binding)
+#   - "gt1030_2gb"          (GP108, Pascal, 2048 MiB VRAM, Tier 3 binding)
+
+profile = "gtx960_4gb"
+
+[emulation]
+enabled = true
+spoof_adapter_desc = true
+clamp_feature_support = true
+enforce_vram_budget = true
+simulate_bandwidth_limit = false
+
+[logging]
+enabled = true
+level = "info"
+file = "gpu_spoof.log"
+
+# Optional per-field overrides layered on top of the selected profile:
+# [overrides]
+# description = "NVIDIA GeForce GTX 970"
+# vendor_id = 0x10DE
+# device_id = 0x13C2
+# sub_sys_id = 0x36831458
+# revision = 0xA1
+# dedicated_video_memory_mb = 4096
+# budget_video_memory_mb = 3584
+# slow_segment_mb = 512
+# memory_bandwidth_gbps = 196.0
+# slow_segment_bandwidth_gbps = 28.0
+# max_feature_level = "12_1"
+# max_shader_model = "6.5"
+# resource_binding_tier = 2
+# tiled_resources_tier = 2
+# conservative_raster_tier = 1
+# supports_raytracing = false
+# supports_mesh_shaders = false
+# supports_vrs = false
+# supports_sampler_feedback = false
+# cuda_cores = 1664
+# boost_clock_mhz = 1178
