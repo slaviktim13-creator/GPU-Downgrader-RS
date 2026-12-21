@@ -174,3 +174,6 @@ Pure logic modules (`config`, `dxgi_logic`, `feature_downgrade`, `vram_limiter`,
 [2026-12-21 15:10:00.456] [INFO] [pid=1337] Blocked (Policy)   : FP16, VRS, Mesh Shaders, Sampler Feedback, Raytracing, Shader Model <= 6.0, Feature Level <= 12_1
 [2026-12-21 15:10:00.456] [INFO] [pid=1337] =======================================================================
 ```
+## Credits / Благодарности
+Built with assistance from [Arena.ai](https://arena.ai) (Agent Mode) and Gemini.  
+Разработано при помощи [Arena.ai](https://arena.ai) (Agent Mode) и Gemini.
